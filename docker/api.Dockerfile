@@ -1,7 +1,7 @@
 # ============================================
 # 构建阶段
 # ============================================
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -32,7 +32,7 @@ RUN pnpm --filter @ai/database build && \
 # ============================================
 # 生产阶段
 # ============================================
-FROM node:20-alpine AS runner
+FROM node:26-alpine AS runner
 
 WORKDIR /app
 
