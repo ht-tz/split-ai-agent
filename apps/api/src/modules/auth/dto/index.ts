@@ -32,3 +32,15 @@ export class RefreshDto {
   @IsString()
   refreshToken: string;
 }
+
+export class SendVerificationEmailDto {
+  @ApiProperty({ description: '邮箱', example: 'user@example.com' })
+  @IsEmail()
+  email: string;
+}
+
+export class VerifyEmailDto {
+  @ApiProperty({ description: '验证令牌' })
+  @IsString()
+  token: string;
+}

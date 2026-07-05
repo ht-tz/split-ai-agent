@@ -1,5 +1,15 @@
-import { Controller, Get, Post, Patch, Delete, Body, Param, UseGuards } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  Controller,
+  Get,
+  Post,
+  Patch,
+  Delete,
+  Body,
+  Param,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiBearerAuth, ApiQuery } from '@nestjs/swagger';
 import type { KnowledgeService } from './knowledge.service';
 import type { CreateKnowledgeBaseDto, UpdateKnowledgeBaseDto, CreateDocumentDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
@@ -60,5 +70,18 @@ export class KnowledgeController {
   @ApiOperation({ summary: '获取文档列表' })
   async getDocuments(@CurrentUser('sub') userId: string, @Param('id') baseId: string) {
     return this.knowledgeService.getDocuments(userId, baseId);
+  }
+
+  @Post('bases/:id/search')
+  @ApiOperation({ summary: '搜索知识库（向量相似度搜索）' })
+  @ApiQuery({ name: 'query', description: '搜索查询' })
+  @ApiQuery({ name: 'topK', description: '返回结果数量', required: false })
+  async search(
+    @CurrentUser('sub') userId: string,
+    @Param('id') baseId: string,
+    @Query('query') query: string,
+    @Query('topK') topK?: number
+  ) {
+    return this.knowledgeService.search(userId, baseId, query, topK);
   }
 }

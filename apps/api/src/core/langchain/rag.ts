@@ -1,5 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type { PrismaService } from '../prisma/prisma.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { OpenAICompatibleEmbeddingProvider } from '../llm/providers/embedding/openai-compatible.provider';
 
 export interface RAGOptions {
   topK?: number;
@@ -20,10 +22,13 @@ export interface RAGResult {
 export class RAGService {
   private readonly logger = new Logger(RAGService.name);
 
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private embeddingProvider: OpenAICompatibleEmbeddingProvider
+  ) {}
 
   /**
-   * 检索相关文档
+   * 检索相关文档（向量相似度搜索）
    */
   async retrieve(
     query: string,
@@ -35,30 +40,33 @@ export class RAGService {
 
     this.logger.debug(`检索: query="${query}", kb="${knowledgeBaseId}", topK=${topK}`);
 
-    // 获取知识库中的文档块
-    const chunks = await this.prisma.documentChunk.findMany({
-      where: { knowledgeBaseId },
-      take: topK * 2, // 取更多以便后续过滤
+    // 生成查询向量
+    const embeddingResponse = await this.embeddingProvider.embed({
+      input: query,
     });
+    const queryEmbedding = embeddingResponse.embeddings[0];
 
-    // TODO: 实际应该使用向量相似度搜索
-    // 这里先使用简单的关键词匹配作为占位
-    const results: RAGResult[] = [];
+    // 使用 pgvector 进行向量相似度搜索
+    const results = await this.prisma.$queryRaw`
+      SELECT
+        content,
+        metadata,
+        1 - (embedding <=> ${queryEmbedding}::vector) AS score
+      FROM "DocumentChunk"
+      WHERE "knowledgeBaseId" = ${knowledgeBaseId}
+        AND embedding IS NOT NULL
+      ORDER BY embedding <=> ${queryEmbedding}::vector
+      LIMIT ${topK}
+    `;
 
-    for (const chunk of chunks) {
-      const score = this.calculateRelevanceScore(query, chunk.content);
-      if (score >= threshold) {
-        results.push({
-          content: chunk.content,
-          score,
-          metadata: chunk.metadata as Record<string, unknown>,
-        });
-      }
-    }
-
-    // 按分数排序并取 topK
-    results.sort((a, b) => b.score - a.score);
-    return results.slice(0, topK);
+    // 过滤低于阈值的结果
+    return (results as Array<{ content: string; metadata: Record<string, unknown>; score: number }>)
+      .filter((r) => r.score >= threshold)
+      .map((r) => ({
+        content: r.content,
+        score: r.score,
+        metadata: r.metadata,
+      }));
   }
 
   /**
@@ -96,17 +104,27 @@ export class RAGService {
       },
     });
 
-    // 然后创建文档块并关联到文档
+    // 生成所有块的嵌入向量
+    const embeddingResponse = await this.embeddingProvider.embed({
+      input: chunks,
+    });
+
+    // 使用 raw SQL 创建文档块（因为 Prisma 不支持 Unsupported 类型直接插入）
     const created = await Promise.all(
-      chunks.map((chunk) =>
-        this.prisma.documentChunk.create({
-          data: {
-            content: chunk,
-            metadata: (metadata || {}) as any,
-            document: { connect: { id: document.id } },
-            knowledgeBaseId,
-          },
-        })
+      chunks.map(
+        (chunk, index) =>
+          this.prisma.$executeRaw`
+          INSERT INTO "DocumentChunk" (id, content, embedding, metadata, "documentId", "knowledgeBaseId", "createdAt")
+          VALUES (
+            gen_random_uuid(),
+            ${chunk},
+            ${embeddingResponse.embeddings[index]}::vector,
+            ${JSON.stringify(metadata || {})}::jsonb,
+            ${document.id},
+            ${knowledgeBaseId},
+            NOW()
+          )
+        `
       )
     );
 
@@ -114,23 +132,6 @@ export class RAGService {
       `添加文档: kb="${knowledgeBaseId}", document="${document.id}", chunks=${created.length}`
     );
     return { documentId: document.id, chunks: created.length };
-  }
-
-  /**
-   * 计算相关性分数（简单关键词匹配，生产环境应替换为向量相似度）
-   */
-  private calculateRelevanceScore(query: string, content: string): number {
-    const queryTerms = query.toLowerCase().split(/\s+/);
-    const contentLower = content.toLowerCase();
-
-    let matches = 0;
-    for (const term of queryTerms) {
-      if (contentLower.includes(term)) {
-        matches++;
-      }
-    }
-
-    return matches / queryTerms.length;
   }
 
   /**

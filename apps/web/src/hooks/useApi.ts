@@ -43,8 +43,7 @@ export function useApi<T, A extends unknown[]>(
       }
       return data;
     } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : '请求失败，请重试';
+      const errorMessage = err instanceof Error ? err.message : '请求失败，请重试';
       if (mountedRef.current) {
         setState((prev) => ({ ...prev, loading: false, error: errorMessage }));
       }
@@ -63,7 +62,6 @@ export function useApi<T, A extends unknown[]>(
     return () => {
       mountedRef.current = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [immediate]);
 
   return { ...state, execute, reset };

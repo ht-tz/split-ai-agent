@@ -9,7 +9,7 @@ export interface ToolDefinition {
 }
 
 /**
- * 图片生成工具 —— 调用 AI 图片生成 API 生成图片
+ * 图片生成工具 —— 调用 OpenAI DALL-E API 生成图片
  */
 @Injectable()
 export class GenerateImageTool implements ToolDefinition {
@@ -26,17 +26,21 @@ export class GenerateImageTool implements ToolDefinition {
       },
       size: {
         type: 'string',
-        description: '图片尺寸，如 "1024x1024", "512x512"',
-        enum: ['256x256', '512x512', '1024x1024'],
+        description: '图片尺寸',
+        enum: ['1024x1024', '1792x1024', '1024x1792'],
         default: '1024x1024',
       },
       style: {
         type: 'string',
-        description: '图片风格，如 "realistic", "anime", "oil-painting"',
+        description: '图片风格，如 "vivid"（生动）或 "natural"（自然）',
+        enum: ['vivid', 'natural'],
+        default: 'vivid',
       },
-      negativePrompt: {
+      quality: {
         type: 'string',
-        description: '不希望出现的内容描述',
+        description: '图片质量',
+        enum: ['standard', 'hd'],
+        default: 'standard',
       },
     },
     required: ['prompt'],
@@ -48,38 +52,67 @@ export class GenerateImageTool implements ToolDefinition {
     const {
       prompt,
       size = '1024x1024',
-      style,
+      style = 'vivid',
+      quality = 'standard',
     } = params as {
       prompt: string;
       size?: string;
       style?: string;
-      negativePrompt?: string;
+      quality?: string;
     };
 
     if (!prompt) {
       throw new Error('缺少参数: prompt');
     }
 
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) {
+      throw new Error('OPENAI_API_KEY 环境变量未配置');
+    }
+
     this.logger.log(`生成图片: prompt="${prompt.substring(0, 50)}..."`);
 
     try {
-      // TODO: 调用实际的图片生成 API (DALL-E, Stable Diffusion 等)
-      // 这里返回占位结果
+      const response = await fetch('https://api.openai.com/v1/images/generations', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'dall-e-3',
+          prompt,
+          n: 1,
+          size,
+          style,
+          quality,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorBody = await response.text();
+        throw new Error(`DALL-E API 返回错误 (${response.status}): ${errorBody}`);
+      }
+
+      const data = await response.json();
+      const imageData = data.data[0];
+
       const result = {
-        imageUrl: `https://placeholder.example.com/image/${Date.now()}.png`,
-        prompt,
+        url: imageData.url,
+        revisedPrompt: imageData.revised_prompt,
         size,
-        style: style || 'default',
-        revisedPrompt: prompt,
+        style,
+        quality,
       };
 
       // 记录生成日志
       await this.prisma.imageGenerationLog.create({
         data: {
           prompt,
-          size: size as string,
-          style: style as string,
-          imageUrl: result.imageUrl,
+          model: 'dall-e-3',
+          size,
+          style,
+          imageUrl: result.url,
           success: true,
         },
       });
@@ -91,8 +124,9 @@ export class GenerateImageTool implements ToolDefinition {
       await this.prisma.imageGenerationLog.create({
         data: {
           prompt,
-          size: size as string,
-          style: style as string,
+          model: 'dall-e-3',
+          size,
+          style,
           error: error.message,
           success: false,
         },

@@ -1,10 +1,15 @@
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import type { PrismaService } from '../../core/prisma/prisma.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { RAGService } from '../../core/langchain/rag';
 import type { CreateKnowledgeBaseDto, UpdateKnowledgeBaseDto, CreateDocumentDto } from './dto';
 
 @Injectable()
 export class KnowledgeService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private ragService: RAGService
+  ) {}
 
   async createBase(userId: string, dto: CreateKnowledgeBaseDto) {
     return this.prisma.knowledgeBase.create({
@@ -60,13 +65,10 @@ export class KnowledgeService {
   async addDocument(userId: string, baseId: string, dto: CreateDocumentDto) {
     await this.getBase(userId, baseId);
 
-    return this.prisma.document.create({
-      data: {
-        name: dto.name,
-        content: dto.content,
-        metadata: dto.metadata,
-        knowledgeBaseId: baseId,
-      },
+    // 使用 RAG 服务添加文档（自动分块和生成嵌入）
+    return this.ragService.addDocument(baseId, dto.content, {
+      name: dto.name,
+      ...dto.metadata,
     });
   }
 
@@ -77,5 +79,14 @@ export class KnowledgeService {
       where: { knowledgeBaseId: baseId },
       orderBy: { createdAt: 'desc' },
     });
+  }
+
+  /**
+   * 搜索知识库（向量相似度搜索）
+   */
+  async search(userId: string, baseId: string, query: string, topK = 5) {
+    await this.getBase(userId, baseId);
+
+    return this.ragService.retrieve(query, baseId, { topK });
   }
 }
