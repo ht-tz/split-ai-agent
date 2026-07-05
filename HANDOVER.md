@@ -112,16 +112,16 @@
 
 ## 三、待完成工作
 
-### 🔴 P0 - RAG 向量检索 (进行中)
+### ✅ P0 - RAG 向量检索 (已完成)
 
-**状态：** Agent 正在运行，尚未完成
+**状态：** 代码已实现，需要配置 `OPENAI_API_KEY` 才能使用
 
-**需要实现：**
+**已完成：**
 
-1. 在 `knowledge.service.ts` 中添加向量搜索
-2. 注册 `OpenAICompatibleEmbeddingProvider` 到 LLM 模块
-3. 实现文档分块和嵌入生成
-4. 使用 pgvector 进行相似度搜索
+1. 在 `knowledge.service.ts` 中添加向量搜索 ✅
+2. 注册 `OpenAICompatibleEmbeddingProvider` 到 LLM 模块 ✅
+3. 实现文档分块和嵌入生成 ✅
+4. 使用 pgvector 进行相似度搜索 ✅
 
 **关键文件：**
 
@@ -129,31 +129,12 @@
 - `apps/api/src/core/llm/providers/embedding/openai-compatible.provider.ts`
 - `apps/api/src/core/langchain/rag.ts`
 
-**实现要点：**
+**⚠️ 注意：** RAG 功能依赖 OpenAI Embedding API，必须配置环境变量 `OPENAI_API_KEY` 才能：
 
-```typescript
-// 1. 注册 Embedding Provider
-// 在 core/llm/llm.module.ts 中添加
+- 添加文档时自动生成嵌入向量
+- 使用向量相似度搜索
 
-// 2. 实现向量搜索
-async search(query: string, knowledgeBaseId: string) {
-  const embedding = await this.embeddingProvider.embed(query);
-  const results = await this.prisma.$queryRaw`
-    SELECT * FROM "DocumentChunk"
-    WHERE "knowledgeBaseId" = ${knowledgeBaseId}
-    ORDER BY embedding <=> ${embedding}::vector
-    LIMIT 5
-  `;
-  return results;
-}
-
-// 3. 文档嵌入
-async embedDocument(content: string) {
-  const chunks = this.splitIntoChunks(content);
-  const embeddings = await this.embeddingProvider.embed(chunks);
-  // 保存到 DocumentChunk
-}
-```
+**无 API Key 也可用的功能：** 用户注册/登录、知识库 CRUD、文档列表查询等所有其他 API
 
 ---
 

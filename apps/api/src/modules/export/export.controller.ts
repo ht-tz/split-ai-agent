@@ -11,7 +11,8 @@ import {
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import type { Response } from 'express';
 import type { ExportService } from './export.service';
-import type { CreateExportDto } from './dto';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { CreateExportDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 

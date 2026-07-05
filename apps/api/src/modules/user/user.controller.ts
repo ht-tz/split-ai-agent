@@ -1,7 +1,8 @@
 import { Controller, Get, Patch, Post, Delete, Body, Param, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import type { UserService } from './user.service';
-import type { UpdateProfileDto, ChangePasswordDto } from './dto';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { UpdateProfileDto, ChangePasswordDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 

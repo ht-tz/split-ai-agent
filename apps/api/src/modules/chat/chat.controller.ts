@@ -1,11 +1,23 @@
 import type { MessageEvent } from '@nestjs/common';
-import { Controller, Get, Post, Delete, Body, Param, UseGuards, Res, Sse } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Delete,
+  Body,
+  Param,
+  UseGuards,
+  Res,
+  Sse,
+  Logger,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import type { Subscriber } from 'rxjs';
 import { Observable } from 'rxjs';
 import type { Response } from 'express';
 import type { ChatService } from './chat.service';
-import type { CreateSessionDto, SendMessageDto } from './dto';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { CreateSessionDto, SendMessageDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 
@@ -14,6 +26,8 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator';
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
 export class ChatController {
+  private readonly logger = new Logger(ChatController.name);
+
   constructor(private readonly chatService: ChatService) {}
 
   @Post('sessions')
@@ -141,6 +155,14 @@ export class ChatController {
     @Param('id') sessionId: string,
     @Body() dto: SendMessageDto
   ) {
-    return this.chatService.sendMessage(userId, sessionId, dto);
+    console.log('=== sendMessage CALLED ===', userId, sessionId, dto.content);
+    try {
+      const result = await this.chatService.sendMessage(userId, sessionId, dto);
+      console.log('=== sendMessage RESULT ===', JSON.stringify(result).substring(0, 500));
+      return result;
+    } catch (err) {
+      console.error('=== sendMessage ERROR ===', err);
+      throw err;
+    }
   }
 }

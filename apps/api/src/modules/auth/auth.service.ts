@@ -1,5 +1,6 @@
 import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
-import type { JwtService } from '@nestjs/jwt';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { JwtService } from '@nestjs/jwt';
 import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { RegisterDto, LoginDto } from './dto';
 import { jwtConfig } from '@ai/config';

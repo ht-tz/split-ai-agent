@@ -11,7 +11,8 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import type { MemoryService } from './memory.service';
-import type { CreateMemoryDto, UpdateMemoryDto } from './dto';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { CreateMemoryDto, UpdateMemoryDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 

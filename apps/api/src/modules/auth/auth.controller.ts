@@ -4,7 +4,8 @@ import type { Response } from 'express';
 import type { AuthService } from './auth.service';
 import type { OAuthService } from './oauth.service';
 import type { EmailService } from './email.service';
-import type { RegisterDto, LoginDto, RefreshDto } from './dto';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { RegisterDto, LoginDto, RefreshDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 

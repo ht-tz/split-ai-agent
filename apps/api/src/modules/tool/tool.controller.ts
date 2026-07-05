@@ -1,7 +1,8 @@
 import { Controller, Get, Post, Patch, Delete, Body, Param, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import type { ToolService } from './tool.service';
-import type { CreateToolDto, UpdateToolDto } from './dto';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { CreateToolDto, UpdateToolDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 
 @ApiTags('tools')

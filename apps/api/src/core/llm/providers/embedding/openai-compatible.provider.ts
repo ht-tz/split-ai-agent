@@ -1,11 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
 
-export interface EmbeddingConfig {
-  apiKey: string;
-  baseUrl?: string;
-  defaultModel?: string;
-}
-
 export interface EmbeddingRequest {
   input: string | string[];
   model?: string;
@@ -27,10 +21,10 @@ export class OpenAICompatibleEmbeddingProvider {
   private readonly apiKey: string;
   private readonly defaultModel: string;
 
-  constructor(config?: EmbeddingConfig) {
-    this.apiKey = config?.apiKey || process.env.OPENAI_API_KEY || '';
-    this.baseUrl = config?.baseUrl || process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1';
-    this.defaultModel = config?.defaultModel || 'text-embedding-3-small';
+  constructor() {
+    this.apiKey = process.env.OPENAI_API_KEY || '';
+    this.baseUrl = process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1';
+    this.defaultModel = 'text-embedding-3-small';
   }
 
   /**
@@ -39,7 +33,9 @@ export class OpenAICompatibleEmbeddingProvider {
   async embed(request: EmbeddingRequest): Promise<EmbeddingResponse> {
     const input = Array.isArray(request.input) ? request.input : [request.input];
 
-    this.logger.debug(`生成嵌入: model=${request.model || this.defaultModel}, inputCount=${input.length}`);
+    this.logger.debug(
+      `生成嵌入: model=${request.model || this.defaultModel}, inputCount=${input.length}`
+    );
 
     const response = await fetch(`${this.baseUrl}/embeddings`, {
       method: 'POST',
@@ -100,7 +96,7 @@ export class OpenAICompatibleEmbeddingProvider {
   static findMostSimilar(
     queryEmbedding: number[],
     candidateEmbeddings: number[][],
-    topK = 5,
+    topK = 5
   ): Array<{ index: number; score: number }> {
     const scores = candidateEmbeddings.map((candidate, index) => ({
       index,

@@ -128,7 +128,8 @@ export class ChatService {
     }
 
     // 5. 调用 LLM 流式接口
-    const providerId = dto.providerId || 'mock';
+    const defaultProvider = this.llm.getDefaultProvider();
+    const providerId = dto.providerId || defaultProvider.id;
     const model = dto.model;
 
     let fullContent = '';
@@ -192,12 +193,28 @@ export class ChatService {
    * 非流式发送消息（兼容旧接口）
    */
   async sendMessage(userId: string, sessionId: string, dto: SendMessageDto) {
+    this.logger.debug(`sendMessage 开始: session=${sessionId}`);
     const steps: AgentStep[] = [];
 
     for await (const step of this.streamMessage(userId, sessionId, dto)) {
+      this.logger.debug(`收到 step: kind=${step.kind}, content=${step.content?.substring(0, 50)}`);
       steps.push(step);
     }
 
-    return steps;
+    this.logger.debug(`sendMessage 完成: steps=${steps.length}`);
+
+    // 返回助手消息（从数据库获取最新）
+    const messages = await this.prisma.message.findMany({
+      where: { sessionId },
+      orderBy: { createdAt: 'desc' },
+      take: 2, // 获取最后两条（用户消息 + 助手消息）
+    });
+
+    this.logger.debug(`返回消息数: ${messages.length}`);
+
+    return {
+      steps,
+      messages,
+    };
   }
 }

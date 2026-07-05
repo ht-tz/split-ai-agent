@@ -11,7 +11,8 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import type { ExperienceService } from './experience.service';
-import type { CreateExperienceDto, UpdateExperienceDto } from './dto';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { CreateExperienceDto, UpdateExperienceDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 

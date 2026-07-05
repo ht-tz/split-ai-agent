@@ -19,7 +19,7 @@ export interface CompleteOptions {
 export interface ProviderConfig {
   id: string;
   name: string;
-  type: 'openai' | 'anthropic' | 'deepseek' | 'mock';
+  type: 'openai' | 'anthropic' | 'deepseek' | 'mimo' | 'mock';
   apiKey?: string;
   baseUrl?: string;
   models?: string[];
@@ -41,7 +41,19 @@ export class LLMProviderService {
    * 初始化 Provider
    */
   private async initializeProviders() {
-    // 从环境变量或数据库加载 Provider 配置
+    // 小米 MiMo (推荐，中文优化)
+    if (process.env.MIMO_API_KEY) {
+      this.providers.set('mimo', {
+        id: 'mimo',
+        name: '小米 MiMo',
+        type: 'mimo',
+        apiKey: process.env.MIMO_API_KEY,
+        baseUrl: process.env.MIMO_BASE_URL || 'https://api.xiaomimimo.com/v1',
+        models: ['mimo-v2.5-pro', 'mimo-v2.5-coding-plan', 'mimo-v2.5', 'mimo-v2-flash'],
+      });
+    }
+
+    // OpenAI
     if (process.env.OPENAI_API_KEY) {
       this.providers.set('openai', {
         id: 'openai',
@@ -53,6 +65,7 @@ export class LLMProviderService {
       });
     }
 
+    // Anthropic
     if (process.env.ANTHROPIC_API_KEY) {
       this.providers.set('anthropic', {
         id: 'anthropic',
@@ -64,6 +77,7 @@ export class LLMProviderService {
       });
     }
 
+    // DeepSeek
     if (process.env.DEEPSEEK_API_KEY) {
       this.providers.set('deepseek', {
         id: 'deepseek',
@@ -94,10 +108,22 @@ export class LLMProviderService {
   }
 
   /**
-   * 获取所有 Provider
+   * 获取所有可用 Provider
    */
   getAllProviders(): ProviderConfig[] {
     return Array.from(this.providers.values());
+  }
+
+  /**
+   * 获取默认 Provider（优先 MiMo > DeepSeek > OpenAI > Mock）
+   */
+  getDefaultProvider(): ProviderConfig {
+    const priority = ['mimo', 'deepseek', 'openai', 'anthropic', 'mock'];
+    for (const id of priority) {
+      const provider = this.providers.get(id);
+      if (provider) return provider;
+    }
+    return this.providers.get('mock')!;
   }
 
   /**
@@ -113,13 +139,18 @@ export class LLMProviderService {
       throw new Error(`Provider 不存在: ${providerId}`);
     }
 
-    this.logger.debug(`完整调用: provider=${providerId}, model=${options?.model}`);
+    const model = options?.model || provider.models?.[0] || 'default';
+    this.logger.debug(`完整调用: provider=${providerId}, model=${model}`);
 
     if (provider.type === 'mock') {
-      return 'Mock response from LLM';
+      return '这是一条 Mock 响应。请配置 API Key 以使用真实 LLM。';
     }
 
-    // TODO: 实际调用各 Provider API
+    // 所有 OpenAI 兼容的 Provider 使用相同逻辑
+    if (provider.type === 'mimo' || provider.type === 'openai' || provider.type === 'deepseek') {
+      return this.callOpenAICompatible(provider, messages, options);
+    }
+
     throw new Error(`Provider ${provider.type} 尚未实现`);
   }
 
@@ -136,23 +167,142 @@ export class LLMProviderService {
       throw new Error(`Provider 不存在: ${providerId}`);
     }
 
-    this.logger.debug(`流式调用: provider=${providerId}, model=${options?.model}`);
+    const model = options?.model || provider.models?.[0] || 'default';
+    this.logger.debug(`流式调用: provider=${providerId}, model=${model}`);
 
     if (provider.type === 'mock') {
-      const words = 'Mock streaming response from LLM'.split(' ');
-      for (const word of words) {
-        yield { content: word + ' ', done: false };
-      }
+      yield { content: '这是', done: false };
+      yield { content: '一条', done: false };
+      yield { content: 'Mock', done: false };
+      yield { content: '流式响应。', done: false };
       yield {
         content: '',
         done: true,
-        usage: { promptTokens: 10, completionTokens: 8, totalTokens: 18 },
+        usage: { promptTokens: 10, completionTokens: 4, totalTokens: 14 },
       };
       return;
     }
 
-    // TODO: 实际调用各 Provider 流式 API
+    // 所有 OpenAI 兼容的 Provider 使用相同逻辑
+    if (provider.type === 'mimo' || provider.type === 'openai' || provider.type === 'deepseek') {
+      yield* this.streamOpenAICompatible(provider, messages, options);
+      return;
+    }
+
     throw new Error(`Provider ${provider.type} 尚未实现`);
+  }
+
+  /**
+   * 调用 OpenAI 兼容 API（完整模式）
+   */
+  private async callOpenAICompatible(
+    provider: ProviderConfig,
+    messages: Array<{ role: string; content: string }>,
+    options?: CompleteOptions
+  ): Promise<string> {
+    const body: Record<string, unknown> = {
+      model: options?.model || provider.models?.[0],
+      messages,
+      temperature: options?.temperature ?? 0.7,
+      max_tokens: options?.maxTokens ?? 2048,
+      top_p: options?.topP ?? 1,
+      stream: false,
+    };
+
+    if (options?.stop) {
+      body.stop = options.stop;
+    }
+
+    const response = await fetch(`${provider.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${provider.apiKey}`,
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+      const error = await response.text();
+      throw new Error(`${provider.name} API 错误 (${response.status}): ${error}`);
+    }
+
+    const data = (await response.json()) as Record<string, unknown>;
+    const choices = data.choices as Array<Record<string, unknown>>;
+    const message = choices[0]?.message as Record<string, unknown>;
+    return (message?.content as string) || '';
+  }
+
+  /**
+   * 调用 OpenAI 兼容 API（流式模式）
+   */
+  private async *streamOpenAICompatible(
+    provider: ProviderConfig,
+    messages: Array<{ role: string; content: string }>,
+    options?: CompleteOptions
+  ): AsyncGenerator<StreamChunk> {
+    const body: Record<string, unknown> = {
+      model: options?.model || provider.models?.[0],
+      messages,
+      temperature: options?.temperature ?? 0.7,
+      max_tokens: options?.maxTokens ?? 2048,
+      stream: true,
+    };
+
+    const response = await fetch(`${provider.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${provider.apiKey}`,
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+      const error = await response.text();
+      throw new Error(`${provider.name} API 错误 (${response.status}): ${error}`);
+    }
+
+    const reader = response.body?.getReader();
+    if (!reader) throw new Error('无法读取响应流');
+
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let totalTokens = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() || '';
+
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          const data = line.slice(6);
+          if (data === '[DONE]') {
+            yield {
+              content: '',
+              done: true,
+              usage: { promptTokens: 0, completionTokens: totalTokens, totalTokens },
+            };
+            return;
+          }
+
+          try {
+            const parsed = JSON.parse(data);
+            const content = parsed.choices?.[0]?.delta?.content;
+            if (content) {
+              totalTokens++;
+              yield { content, done: false };
+            }
+          } catch {
+            // 忽略解析错误
+          }
+        }
+      }
+    }
   }
 
   /**
