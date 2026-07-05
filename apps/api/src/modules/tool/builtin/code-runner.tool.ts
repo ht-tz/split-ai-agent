@@ -81,7 +81,7 @@ export class CodeRunnerTool implements ToolDefinition {
           console: consoleOutput,
           type: typeof result,
         });
-      } catch (error) {
+      } catch (error: any) {
         clearTimeout(timer);
         reject(new Error(`代码执行失败: ${error.message}`));
       }

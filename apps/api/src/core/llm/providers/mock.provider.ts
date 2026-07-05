@@ -54,7 +54,7 @@ export class MockProvider {
    */
   async *stream(
     messages: Array<{ role: string; content: string }>,
-    options?: { model?: string },
+    _options?: { model?: string },
   ): AsyncGenerator<string> {
     const lastMessage = messages[messages.length - 1];
     const response = `${this.responsePrefix}Mock response to: ${lastMessage?.content || 'empty'}`;

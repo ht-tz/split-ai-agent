@@ -1,11 +1,11 @@
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
-import { PrismaService } from '../../core/prisma/prisma.service';
+import type { PrismaService } from '../../core/prisma/prisma.service';
 
 @Injectable()
 export class FileService {
   constructor(private prisma: PrismaService) {}
 
-  async upload(userId: string, file: Express.Multer.File) {
+  async upload(userId: string, file: any) {
     return this.prisma.file.create({
       data: {
         name: file.originalname,

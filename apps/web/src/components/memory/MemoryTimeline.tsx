@@ -23,7 +23,7 @@ export function MemoryTimeline({ memories, className }: MemoryTimelineProps) {
       <div className="absolute left-4 top-0 bottom-0 w-px bg-gray-200 dark:bg-gray-700" />
 
       <div className="space-y-6">
-        {memories.map((memory, index) => (
+        {memories.map((memory, _index) => (
           <div key={memory.id} className="relative flex gap-4 pl-10">
             {/* 节点 */}
             <div

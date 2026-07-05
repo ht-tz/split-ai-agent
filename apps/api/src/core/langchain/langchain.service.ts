@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
+import type { PrismaService } from '../prisma/prisma.service';
 
 export interface GraphExecutionResult {
   success: boolean;
@@ -37,9 +37,10 @@ export class LangChainService {
       const execution = await this.prisma.graphExecution.create({
         data: {
           graphId,
+          graphName: graphId,
+          threadId: config?.runId || `thread_${Date.now()}`,
           input: input as any,
           status: 'running',
-          runId: config?.runId || `run_${Date.now()}`,
         },
       });
 
@@ -60,7 +61,7 @@ export class LangChainService {
       });
 
       return result;
-    } catch (error) {
+    } catch (error: any) {
       this.logger.error(`图执行失败: ${error.message}`, error.stack);
       throw error;
     }
@@ -72,7 +73,7 @@ export class LangChainService {
   async *streamGraph(
     graphId: string,
     input: Record<string, unknown>,
-    config?: { recursionLimit?: number },
+    _config?: { recursionLimit?: number },
   ): AsyncGenerator<StreamEvent> {
     this.logger.log(`流式执行图 ${graphId}`);
 
@@ -89,7 +90,7 @@ export class LangChainService {
         data: { graphId, output: {} },
         timestamp: Date.now(),
       };
-    } catch (error) {
+    } catch (error: any) {
       this.logger.error(`流式执行失败: ${error.message}`, error.stack);
       yield {
         event: 'error',
@@ -120,6 +121,7 @@ export class LangChainService {
       data: {
         name: data.name,
         definition: data.definition as any,
+        config: {},
         description: data.description,
       },
     });

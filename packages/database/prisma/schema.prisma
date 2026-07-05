@@ -227,13 +227,17 @@ model Document {
 }
 
 model DocumentChunk {
-  id         String   @id @default(cuid())
-  content    String
-  embedding  Unsupported("vector(1536)")?
-  metadata   Json?
-  documentId String
-  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
-  createdAt  DateTime @default(now())
+  id              String   @id @default(cuid())
+  content         String
+  embedding       Unsupported("vector(1536)")?
+  metadata        Json?
+  documentId      String
+  document        Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  knowledgeBaseId String?
+  createdAt       DateTime @default(now())
+
+  @@index([knowledgeBaseId])
+  @@index([documentId])
 }
 
 // ==================== 记忆系统 ====================
@@ -396,4 +400,105 @@ model PerformanceMetric {
   value     Float
   tags      Json?
   createdAt DateTime @default(now())
+}
+
+// ==================== LangChain 相关 ====================
+
+model Checkpoint {
+  id         String   @id @default(cuid())
+  graphId    String
+  threadId   String
+  step       Int      @default(0)
+  state      Json
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([threadId])
+  @@index([graphId])
+  @@index([createdAt])
+}
+
+model GraphExecution {
+  id         String   @id @default(cuid())
+  graphId    String
+  graphName  String
+  runId      String?
+  threadId   String
+  status     String   @default("running")
+  input      Json?
+  output     Json?
+  error      String?
+  duration   Int?
+  startedAt  DateTime @default(now())
+  finishedAt DateTime?
+
+  @@index([threadId])
+  @@index([status])
+}
+
+model GraphConfig {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  definition  Json
+  config      Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ==================== 日志记录 ====================
+
+model ApiDoc {
+  id             String   @id @default(cuid())
+  path           String
+  method         String
+  version        String   @default("1.0")
+  summary        String?
+  endpointsCount Int?
+  spec           Json?
+  createdAt      DateTime @default(now())
+
+  @@index([path])
+}
+
+model ToolCallLog {
+  id         String   @id @default(cuid())
+  toolName   String
+  arguments  Json?
+  result     Json?
+  error      String?
+  duration   Int?
+  success    Boolean?
+  createdAt  DateTime @default(now())
+
+  @@index([toolName])
+  @@index([createdAt])
+}
+
+model ImageGenerationLog {
+  id         String   @id @default(cuid())
+  prompt     String
+  model      String?
+  size       String?
+  style      String?
+  imageUrl   String?
+  error      String?
+  success    Boolean?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model SearchLog {
+  id           String   @id @default(cuid())
+  query        String
+  engine       String?
+  resultsCount Int?
+  language     String?
+  results      Json?
+  error        String?
+  success      Boolean?
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
 }

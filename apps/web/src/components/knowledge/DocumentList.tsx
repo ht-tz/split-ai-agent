@@ -1,6 +1,6 @@
 import type { Document } from '@ai/shared';
 import { cn, formatDate } from '@/lib/utils';
-import { FileText, Trash2, Search } from 'lucide-react';
+import { FileText, Trash2 } from 'lucide-react';
 
 interface DocumentListProps {
   documents: Document[];

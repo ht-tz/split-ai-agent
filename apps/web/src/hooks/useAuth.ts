@@ -4,7 +4,7 @@ import { authApi } from '../api/auth';
 import type { LoginDto, RegisterDto } from '../api/auth';
 
 interface UseAuthReturn {
-  user: ReturnType<typeof useAuthStore>['user'];
+  user: ReturnType<typeof useAuthStore.getState>['user'];
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;

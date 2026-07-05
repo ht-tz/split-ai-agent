@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Delete, Param, UseGuards, UseInterceptors, UploadedFile } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiConsumes, ApiBody } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { FileService } from './file.service';
+import type { FileService } from './file.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 
@@ -19,7 +19,7 @@ export class FileController {
   @UseInterceptors(FileInterceptor('file'))
   async upload(
     @CurrentUser('sub') userId: string,
-    @UploadedFile() file: Express.Multer.File,
+    @UploadedFile() file: any,
   ) {
     return this.fileService.upload(userId, file);
   }

@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Body, Query, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import { PerformanceService } from './performance.service';
-import { RecordMetricDto } from './dto';
+import type { PerformanceService } from './performance.service';
+import type { RecordMetricDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 
 @ApiTags('performance')

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../../core/prisma/prisma.service';
-import { RecordMetricDto } from './dto';
+import type { PrismaService } from '../../core/prisma/prisma.service';
+import type { RecordMetricDto } from './dto';
 
 @Injectable()
 export class PerformanceService {

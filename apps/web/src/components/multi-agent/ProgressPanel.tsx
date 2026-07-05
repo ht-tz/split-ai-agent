@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { Progress, CheckCircle, Circle, Loader2, XCircle } from 'lucide-react';
+import { CheckCircle, Circle, Loader2, XCircle } from 'lucide-react';
 
 interface ProgressStep {
   id: string;

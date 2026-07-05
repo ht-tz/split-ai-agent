@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
+import type { PrismaService } from '../prisma/prisma.service';
 
 export interface RAGOptions {
   topK?: number;
@@ -90,20 +90,32 @@ export class RAGService {
   ) {
     const chunks = this.splitIntoChunks(content);
 
+    // 先创建文档记录
+    const document = await this.prisma.document.create({
+      data: {
+        name: `doc_${Date.now()}`,
+        content,
+        metadata: (metadata || {}) as any,
+        knowledgeBaseId,
+      },
+    });
+
+    // 然后创建文档块并关联到文档
     const created = await Promise.all(
       chunks.map((chunk) =>
         this.prisma.documentChunk.create({
           data: {
-            knowledgeBaseId,
             content: chunk,
             metadata: (metadata || {}) as any,
+            document: { connect: { id: document.id } },
+            knowledgeBaseId,
           },
         }),
       ),
     );
 
-    this.logger.log(`添加文档: kb="${knowledgeBaseId}", chunks=${created.length}`);
-    return { chunks: created.length };
+    this.logger.log(`添加文档: kb="${knowledgeBaseId}", document="${document.id}", chunks=${created.length}`);
+    return { documentId: document.id, chunks: created.length };
   }
 
   /**

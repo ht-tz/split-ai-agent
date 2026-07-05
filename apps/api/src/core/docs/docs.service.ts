@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
+import type { PrismaService } from '../prisma/prisma.service';
 
 export interface APIDocEntry {
   path: string;
@@ -107,19 +107,30 @@ export class DocsService {
     const docs = this.getAllDocs();
     const spec = this.generateOpenAPISpec();
 
-    await this.prisma.apiDoc.upsert({
+    // 查找现有记录
+    const existing = await this.prisma.apiDoc.findFirst({
       where: { version: 'latest' },
-      create: {
-        version: 'latest',
-        spec: spec as any,
-        endpointsCount: docs.length,
-      },
-      update: {
-        spec: spec as any,
-        endpointsCount: docs.length,
-        updatedAt: new Date(),
-      },
     });
+
+    if (existing) {
+      // 更新
+      await this.prisma.apiDoc.update({
+        where: { id: existing.id },
+        data: {
+          spec: spec as any,
+        },
+      });
+    } else {
+      // 创建
+      await this.prisma.apiDoc.create({
+        data: {
+          path: '/api',
+          method: 'GET',
+          version: 'latest',
+          spec: spec as any,
+        },
+      });
+    }
 
     this.logger.log(`保存 API 文档: ${docs.length} 个端点`);
   }

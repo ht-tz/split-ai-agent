@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Patch, Delete, Body, Param, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import { ToolService } from './tool.service';
-import { CreateToolDto, UpdateToolDto } from './dto';
+import type { ToolService } from './tool.service';
+import type { CreateToolDto, UpdateToolDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 
 @ApiTags('tools')

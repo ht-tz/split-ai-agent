@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Body, Param, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import { LangchainService } from './langchain.service';
-import { CreateChainDto } from './dto';
+import type { LangchainService } from './langchain.service';
+import type { CreateChainDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 
 @ApiTags('langchain')

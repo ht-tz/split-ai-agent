@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
-import { PrismaService } from '../../core/prisma/prisma.service';
-import { CreatePromptDto, UpdatePromptDto } from './dto';
+import type { PrismaService } from '../../core/prisma/prisma.service';
+import type { CreatePromptDto, UpdatePromptDto } from './dto';
 
 @Injectable()
 export class PromptService {

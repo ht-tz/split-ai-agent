@@ -1,5 +1,5 @@
 import { applyDecorators } from '@nestjs/common';
-import { ApiOperation, ApiResponse as SwaggerApiResponse, ApiBearerAuth } from '@nestjs/swagger';
+import { ApiResponse as SwaggerApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 
 export function ApiAuth() {
   return applyDecorators(ApiBearerAuth());

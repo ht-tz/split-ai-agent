@@ -75,7 +75,7 @@ export class SummarizeReportTool implements ToolDefinition {
         default:
           return { report: this.toMarkdown(report), format: 'markdown' };
       }
-    } catch (error) {
+    } catch (error: any) {
       throw new Error(`生成报告失败: ${error.message}`);
     }
   }

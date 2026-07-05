@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../../core/prisma/prisma.service';
-import { CreateAbTestDto, UpdateAbTestDto } from './dto';
+import type { PrismaService } from '../../core/prisma/prisma.service';
+import type { CreateAbTestDto, UpdateAbTestDto } from './dto';
 
 @Injectable()
 export class AbTestService {

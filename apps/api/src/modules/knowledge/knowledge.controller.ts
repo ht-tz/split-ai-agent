@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Patch, Delete, Body, Param, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import { KnowledgeService } from './knowledge.service';
-import { CreateKnowledgeBaseDto, UpdateKnowledgeBaseDto, CreateDocumentDto } from './dto';
+import type { KnowledgeService } from './knowledge.service';
+import type { CreateKnowledgeBaseDto, UpdateKnowledgeBaseDto, CreateDocumentDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 

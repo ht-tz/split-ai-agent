@@ -1,4 +1,5 @@
 import { apiClient } from './client';
+import type { InternalAxiosRequestConfig, AxiosResponse } from 'axios';
 
 export interface RequestConfig {
   url: string;
@@ -37,19 +38,29 @@ export const interceptors = {
     if (handlers.onRequest || handlers.onRequestError) {
       requestInterceptorId = apiClient.interceptors.request.use(
         handlers.onRequest
-          ? (config) => {
+          ? (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig | Promise<InternalAxiosRequestConfig> => {
               const reqConfig: RequestConfig = {
                 url: config.url ?? '',
                 method: config.method ?? 'get',
-                headers: config.headers as Record<string, string>,
+                headers: config.headers as unknown as Record<string, string>,
                 data: config.data,
                 params: config.params,
               };
               const result = handlers.onRequest!(reqConfig);
               if (result instanceof Promise) {
-                return result.then((r) => ({ ...config, ...r }));
+                return result.then((r) => {
+                  config.url = r.url;
+                  config.method = r.method;
+                  config.data = r.data;
+                  config.params = r.params;
+                  return config;
+                });
               }
-              return { ...config, ...result };
+              config.url = result.url;
+              config.method = result.method;
+              config.data = result.data;
+              config.params = result.params;
+              return config;
             }
           : undefined,
         handlers.onRequestError,
@@ -59,11 +70,11 @@ export const interceptors = {
     if (handlers.onResponse || handlers.onResponseError) {
       responseInterceptorId = apiClient.interceptors.response.use(
         handlers.onResponse
-          ? (response) => {
+          ? (response: AxiosResponse): AxiosResponse | Promise<AxiosResponse> => {
               const info: ResponseInfo = {
                 status: response.status,
                 statusText: response.statusText,
-                headers: response.headers as Record<string, string>,
+                headers: response.headers as unknown as Record<string, string>,
                 data: response.data,
               };
               const result = handlers.onResponse!(info);

@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '../../../core/prisma/prisma.service';
+import type { PrismaService } from '../../../core/prisma/prisma.service';
 
 export interface ToolDefinition {
   name: string;
@@ -54,7 +54,7 @@ export class WebSearchTool implements ToolDefinition {
   constructor(private prisma: PrismaService) {}
 
   async execute(params: Record<string, unknown>): Promise<unknown> {
-    const { query, maxResults = 10, language = 'zh-CN', safeSearch = 'moderate' } = params as {
+    const { query, maxResults = 10, language = 'zh-CN' } = params as {
       query: string;
       maxResults?: number;
       language?: string;
@@ -88,7 +88,7 @@ export class WebSearchTool implements ToolDefinition {
         totalResults: results.length,
         language,
       };
-    } catch (error) {
+    } catch (error: any) {
       this.logger.error(`网页搜索失败: ${error.message}`);
 
       await this.prisma.searchLog.create({

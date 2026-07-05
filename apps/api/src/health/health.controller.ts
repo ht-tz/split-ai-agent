@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
-import { PrismaService } from '../core/prisma/prisma.service';
+import type { PrismaService } from '../core/prisma/prisma.service';
 
 interface HealthCheckResult {
   status: 'ok' | 'error';
@@ -27,8 +27,6 @@ export class HealthController {
   @Get()
   @ApiOperation({ summary: '健康检查' })
   async check(): Promise<HealthCheckResult> {
-    const startTime = Date.now();
-
     const dbStatus = await this.checkDatabase();
 
     return {
@@ -70,7 +68,7 @@ export class HealthController {
         status: 'up',
         responseTime: Date.now() - startTime,
       };
-    } catch (error) {
+    } catch (error: any) {
       return {
         status: 'down',
         responseTime: Date.now() - startTime,

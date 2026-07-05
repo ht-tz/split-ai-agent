@@ -58,7 +58,7 @@ export class WordCountTool implements ToolDefinition {
     const numberCount = numbers.length;
 
     // 标点符号统计
-    const punctuation = text.match(/[.,;:!?，。；：！？、""''【】（）()\[\]{}\-]/g) || [];
+    const punctuation = text.match(/[.,;:!?，。；：！？、""''【】（）()[\]{}-]/g) || [];
     const punctuationCount = punctuation.length;
 
     // 估算阅读时间（中文 300 字/分钟，英文 200 词/分钟）

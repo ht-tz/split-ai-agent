@@ -172,7 +172,7 @@ export default function CollaborationPage() {
                     <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
                       <span>负责人:</span>
                       <div className="flex -space-x-2">
-                        {task.assignedTo.map((userId, index) => (
+                        {task.assignedTo.map((_userId, index) => (
                           <div
                             key={index}
                             className="w-6 h-6 bg-gray-200 dark:bg-gray-600 rounded-full flex items-center justify-center border-2 border-white dark:border-gray-800"

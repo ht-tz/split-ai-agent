@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Patch, Delete, Body, Param, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import { ModelConfigService } from './model-config.service';
-import { CreateModelConfigDto, UpdateModelConfigDto } from './dto';
+import type { ModelConfigService } from './model-config.service';
+import type { CreateModelConfigDto, UpdateModelConfigDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 

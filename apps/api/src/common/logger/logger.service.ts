@@ -1,4 +1,5 @@
-import { Injectable, LoggerService, LogLevel } from '@nestjs/common';
+import type { LoggerService, LogLevel } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 
 export interface LogContext {
   [key: string]: unknown;

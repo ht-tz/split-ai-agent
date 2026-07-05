@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
+import type { PrismaService } from '../prisma/prisma.service';
 
 export interface ToolDefinition {
   name: string;
@@ -112,7 +112,7 @@ export class ToolsAdapter {
         result,
         duration: Date.now() - startTime,
       };
-    } catch (error) {
+    } catch (error: any) {
       this.logger.error(`工具执行失败: ${request.toolName} - ${error.message}`);
 
       await this.prisma.toolCallLog.create({

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
-import { PrismaService } from '../../core/prisma/prisma.service';
-import { CreateExperienceDto, UpdateExperienceDto } from './dto';
+import type { PrismaService } from '../../core/prisma/prisma.service';
+import type { CreateExperienceDto, UpdateExperienceDto } from './dto';
 
 @Injectable()
 export class ExperienceService {

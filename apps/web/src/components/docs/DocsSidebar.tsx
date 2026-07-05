@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { FileText, ChevronRight, ChevronDown, Folder } from 'lucide-react';
+import { FileText, ChevronRight, ChevronDown } from 'lucide-react';
 
 interface DocItem {
   id: string;

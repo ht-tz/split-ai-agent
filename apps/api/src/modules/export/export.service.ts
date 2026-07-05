@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateExportDto } from './dto';
+import type { CreateExportDto } from './dto';
 
-interface ExportRecord {
+export interface ExportRecord {
   id: string;
   userId: string;
   type: string;

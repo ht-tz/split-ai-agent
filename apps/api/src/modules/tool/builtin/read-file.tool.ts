@@ -102,7 +102,7 @@ export class ReadFileTool implements ToolDefinition {
         modified: stats.mtime.toISOString(),
         lines: content.split('\n').length,
       };
-    } catch (error) {
+    } catch (error: any) {
       throw new Error(`读取文件失败: ${error.message}`);
     }
   }

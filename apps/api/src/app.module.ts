@@ -16,9 +16,9 @@ import { PromptModule } from './modules/prompt/prompt.module';
 import { ModelConfigModule } from './modules/model-config/model-config.module';
 import { MultiAgentModule } from './modules/multi-agent/multi-agent.module';
 import { ReasoningModule } from './modules/reasoning/reasoning.module';
-import { LangChainModule } from './modules/langchain/langchain.module';
+import { LangchainModule } from './modules/langchain/langchain.module';
 import { EvaluationModule } from './modules/evaluation/evaluation.module';
-import { ABTestModule } from './modules/ab-test/ab-test.module';
+import { AbTestModule } from './modules/ab-test/ab-test.module';
 import { ExportModule } from './modules/export/export.module';
 import { FileModule } from './modules/file/file.module';
 import { PerformanceModule } from './modules/performance/performance.module';
@@ -56,9 +56,9 @@ import { apiConfig, redisConfig } from '@ai/config';
     ModelConfigModule,
     MultiAgentModule,
     ReasoningModule,
-    LangChainModule,
+    LangchainModule,
     EvaluationModule,
-    ABTestModule,
+    AbTestModule,
     ExportModule,
     FileModule,
     PerformanceModule,

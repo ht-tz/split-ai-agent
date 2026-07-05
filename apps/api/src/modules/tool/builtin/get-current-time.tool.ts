@@ -63,7 +63,7 @@ export class GetCurrentTimeTool implements ToolDefinition {
             timestamp: now.getTime(),
           };
       }
-    } catch (error) {
+    } catch (error: any) {
       throw new Error(`获取时间失败: ${error.message}`);
     }
   }

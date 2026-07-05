@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Patch, Delete, Body, Param, Query, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import { ExperienceService } from './experience.service';
-import { CreateExperienceDto, UpdateExperienceDto } from './dto';
+import type { ExperienceService } from './experience.service';
+import type { CreateExperienceDto, UpdateExperienceDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 

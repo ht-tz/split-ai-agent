@@ -68,7 +68,7 @@ export class CalculatorTool implements ToolDefinition {
         result,
         type: typeof result,
       };
-    } catch (error) {
+    } catch (error: any) {
       throw new Error(`计算失败: ${error.message}`);
     }
   }

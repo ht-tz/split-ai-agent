@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import type { Message } from '@ai/shared';
 import { useChatStore } from '@/stores/chatStore';
 import { MessageList } from './MessageList';
 import { Composer } from './Composer';

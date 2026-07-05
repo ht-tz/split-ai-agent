@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Users, Search, Shield, UserCheck, UserX, Edit, Trash2, Eye } from 'lucide-react';
+import { Users, Search, Shield, UserCheck, UserX, Trash2, Eye } from 'lucide-react';
 
 interface UserItem {
   id: string;

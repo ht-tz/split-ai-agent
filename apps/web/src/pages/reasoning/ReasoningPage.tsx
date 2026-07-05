@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Brain, Search, Play, RotateCcw, ChevronRight, Lightbulb, CheckCircle, Clock } from 'lucide-react';
+import { Brain, Play, RotateCcw, ChevronRight, Lightbulb, CheckCircle, Clock } from 'lucide-react';
 
 interface ReasoningStep {
   id: string;

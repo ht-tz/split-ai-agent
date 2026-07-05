@@ -3,7 +3,7 @@ import { z } from 'zod';
 const envSchema = z.object({
   // 基础配置
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
-  PORT: z.string().default('4000').transform(Number),
+  PORT: z.string().default('4000'),
 
   // 数据库
   DATABASE_URL: z.string().url('DATABASE_URL 必须是有效的 URL'),
@@ -39,20 +39,20 @@ const envSchema = z.object({
 
   // 邮件 (可选)
   SMTP_HOST: z.string().optional(),
-  SMTP_PORT: z.string().transform(Number).optional(),
+  SMTP_PORT: z.string().optional(),
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
 
   // 文件上传
   UPLOAD_DIR: z.string().default('./uploads'),
-  MAX_FILE_SIZE: z.string().transform(Number).default('10485760'), // 10MB
+  MAX_FILE_SIZE: z.string().default('10485760'), // 10MB
 
   // 日志
   LOG_LEVEL: z.enum(['error', 'warn', 'info', 'debug', 'trace']).default('info'),
 
   // 限流
-  RATE_LIMIT_WINDOW_MS: z.string().transform(Number).default('60000'),
-  RATE_LIMIT_MAX: z.string().transform(Number).default('100'),
+  RATE_LIMIT_WINDOW_MS: z.string().default('60000'),
+  RATE_LIMIT_MAX: z.string().default('100'),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;
@@ -70,7 +70,7 @@ export function validateEnv(): EnvConfig {
 
     const errors = result.error.flatten().fieldErrors;
     for (const [field, messages] of Object.entries(errors)) {
-      if (messages) {
+      if (messages && Array.isArray(messages)) {
         console.error(`  ${field}:`);
         messages.forEach((msg) => console.error(`    - ${msg}`));
       }

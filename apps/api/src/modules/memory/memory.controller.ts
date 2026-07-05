@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Patch, Delete, Body, Param, Query, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import { MemoryService } from './memory.service';
-import { CreateMemoryDto, UpdateMemoryDto } from './dto';
+import type { MemoryService } from './memory.service';
+import type { CreateMemoryDto, UpdateMemoryDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 

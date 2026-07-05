@@ -1,7 +1,8 @@
 import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { PrismaService } from '../../core/prisma/prisma.service';
-import { RegisterDto, LoginDto } from './dto';
+import type { JwtService } from '@nestjs/jwt';
+import type { PrismaService } from '../../core/prisma/prisma.service';
+import type { RegisterDto, LoginDto } from './dto';
+import { jwtConfig } from '@ai/config';
 import * as bcrypt from 'bcryptjs';
 
 @Injectable()

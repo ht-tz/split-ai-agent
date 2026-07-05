@@ -25,7 +25,7 @@ const statusConfig = {
   failed: 'bg-red-50 dark:bg-red-900/20 text-red-600 border-red-300 dark:border-red-600',
 };
 
-export function WorkflowGraph({ nodes, edges, className }: WorkflowGraphProps) {
+export function WorkflowGraph({ nodes, edges: _edges, className }: WorkflowGraphProps) {
   return (
     <div className={cn('p-4', className)}>
       <div className="flex items-center gap-2 mb-4">

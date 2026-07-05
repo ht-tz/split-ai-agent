@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '../../../core/prisma/prisma.service';
+import type { PrismaService } from '../../../core/prisma/prisma.service';
 
 export interface ToolDefinition {
   name: string;
@@ -45,7 +45,7 @@ export class GenerateImageTool implements ToolDefinition {
   constructor(private prisma: PrismaService) {}
 
   async execute(params: Record<string, unknown>): Promise<unknown> {
-    const { prompt, size = '1024x1024', style, negativePrompt } = params as {
+    const { prompt, size = '1024x1024', style } = params as {
       prompt: string;
       size?: string;
       style?: string;
@@ -81,7 +81,7 @@ export class GenerateImageTool implements ToolDefinition {
       });
 
       return result;
-    } catch (error) {
+    } catch (error: any) {
       this.logger.error(`图片生成失败: ${error.message}`);
 
       await this.prisma.imageGenerationLog.create({

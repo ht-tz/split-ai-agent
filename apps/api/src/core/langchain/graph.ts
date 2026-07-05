@@ -91,7 +91,7 @@ export class CompiledGraph {
    */
   async invoke(state: Record<string, unknown>, config?: { recursionLimit?: number }): Promise<Record<string, unknown>> {
     const limit = config?.recursionLimit ?? 25;
-    let currentNode = this.entryPoint;
+    let currentNode: string | null = this.entryPoint;
     let steps = 0;
 
     while (currentNode && steps < limit) {
@@ -129,7 +129,7 @@ export class CompiledGraph {
    * 流式执行图
    */
   async *stream(state: Record<string, unknown>): AsyncGenerator<{ node: string; state: Record<string, unknown> }> {
-    let currentNode = this.entryPoint;
+    let currentNode: string | null = this.entryPoint;
 
     while (currentNode) {
       const node = this.nodes.get(currentNode);

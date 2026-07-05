@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateEvaluationDto } from './dto';
+import type { CreateEvaluationDto } from './dto';
 
-interface Evaluation {
+export interface Evaluation {
   id: string;
   userId: string;
   name: string;

@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Delete, Body, Param, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import { MultiAgentService } from './multi-agent.service';
-import { CreateTeamDto, RunTeamDto } from './dto';
+import type { MultiAgentService } from './multi-agent.service';
+import type { CreateTeamDto, RunTeamDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 
 @ApiTags('multi-agent')

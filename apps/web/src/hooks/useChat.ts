@@ -62,8 +62,7 @@ export function useChat(options: UseChatOptions = {}): UseChatReturn {
         id: crypto.randomUUID(),
         role: 'user',
         content,
-        sessionId: sessionIdRef.current ?? '',
-        createdAt: new Date().toISOString(),
+        createdAt: Date.now(),
       };
       store.addMessage(userMessage);
       store.setLoading(true);

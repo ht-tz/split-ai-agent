@@ -28,7 +28,7 @@ interface UseSSEReturn<T> {
  * POST 方式使用 fetch + ReadableStream 实现。
  */
 export function useSSE<T = unknown>(options: UseSSEOptions): UseSSEReturn<T> {
-  const { url, headers, body, method = 'GET', onMessage, onError, onOpen, onClose, autoConnect = false } = options;
+  const { url, headers, body, method = 'GET', autoConnect = false } = options;
 
   const [data, setData] = useState<T | null>(null);
   const [text, setText] = useState('');

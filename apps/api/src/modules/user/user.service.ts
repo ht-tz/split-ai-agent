@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../../core/prisma/prisma.service';
-import { UpdateProfileDto, ChangePasswordDto } from './dto';
+import type { PrismaService } from '../../core/prisma/prisma.service';
+import type { UpdateProfileDto, ChangePasswordDto } from './dto';
 import * as bcrypt from 'bcryptjs';
 
 @Injectable()

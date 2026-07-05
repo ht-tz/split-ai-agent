@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateChainDto } from './dto';
+import type { CreateChainDto } from './dto';
 
 @Injectable()
 export class LangchainService {

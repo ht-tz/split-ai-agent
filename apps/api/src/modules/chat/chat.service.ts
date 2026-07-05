@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
-import { PrismaService } from '../../core/prisma/prisma.service';
-import { CreateSessionDto, SendMessageDto } from './dto';
+import type { PrismaService } from '../../core/prisma/prisma.service';
+import type { CreateSessionDto, SendMessageDto } from './dto';
 
 @Injectable()
 export class ChatService {

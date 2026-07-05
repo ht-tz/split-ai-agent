@@ -94,7 +94,7 @@ export class ReadPdfTool implements ToolDefinition {
       };
 
       return result;
-    } catch (error) {
+    } catch (error: any) {
       this.logger.error(`读取 PDF 失败: ${error.message}`);
       throw new Error(`读取 PDF 失败: ${error.message}`);
     }

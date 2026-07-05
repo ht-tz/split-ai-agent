@@ -1,5 +1,6 @@
-import { Injectable, NestMiddleware, BadRequestException } from '@nestjs/common';
-import { Request, Response, NextFunction } from 'express';
+import type { NestMiddleware} from '@nestjs/common';
+import { Injectable, BadRequestException } from '@nestjs/common';
+import type { Request, Response, NextFunction } from 'express';
 
 /**
  * 输入验证中间件 —— 防御 XSS、SQL 注入等常见攻击

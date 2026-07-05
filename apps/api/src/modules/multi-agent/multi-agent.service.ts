@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../../core/prisma/prisma.service';
-import { CreateTeamDto, RunTeamDto } from './dto';
+import type { PrismaService } from '../../core/prisma/prisma.service';
+import type { CreateTeamDto, RunTeamDto } from './dto';
 
 @Injectable()
 export class MultiAgentService {
