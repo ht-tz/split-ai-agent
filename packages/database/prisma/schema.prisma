@@ -1,0 +1,399 @@
+// Prisma Schema - NEXUS AI Agent
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== 核心表 ====================
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  avatar    String?
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // 关联
+  apiKeys              ApiKey[]
+  oauthAccounts        OAuthAccount[]
+  emailVerificationTokens EmailVerificationToken[]
+  sessions             Session[]
+  agents               Agent[]
+  memories             Memory[]
+  experiences          Experience[]
+  promptTemplates      PromptTemplate[]
+  modelConfigs         ModelConfig[]
+  files                File[]
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model ApiKey {
+  id        String   @id @default(cuid())
+  name      String
+  key       String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  lastUsedAt DateTime?
+}
+
+model OAuthAccount {
+  id           String   @id @default(cuid())
+  provider     String
+  providerAccountId String
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken  String?
+  refreshToken String?
+  expiresAt    Int?
+  createdAt    DateTime @default(now())
+
+  @@unique([provider, providerAccountId])
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  email     String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+// ==================== 会话和消息 ====================
+
+model Session {
+  id        String   @id @default(cuid())
+  title     String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agentId   String?
+  agent     Agent?   @relation(fields: [agentId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // 关联
+  messages  Message[]
+  agentRuns AgentRun[]
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  role      String
+  content   String
+  name      String?
+  toolCallId String?
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  // JSON 字段
+  toolCalls    Json?
+  thoughts     Json?
+  plans        Json?
+  reflections  Json?
+  attachments  Json?
+}
+
+// ==================== Agent 相关 ====================
+
+model Agent {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  description  String?
+  systemPrompt String
+  published    Boolean  @default(false)
+  avatar       String?
+  tags         String[]
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // 配置 JSON
+  config Json?
+
+  // 关联
+  sessions  Session[]
+  agentRuns AgentRun[]
+}
+
+model AgentRun {
+  id        String   @id @default(cuid())
+  agentId   String
+  agent     Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  status    RunStatus @default(RUNNING)
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+  usage     Json?
+
+  // 关联
+  steps     AgentStep[]
+  toolCalls ToolCall[]
+}
+
+enum RunStatus {
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model AgentStep {
+  id        String   @id @default(cuid())
+  runId     String
+  run       AgentRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  kind      String
+  content   String?
+  data      Json?
+  createdAt DateTime @default(now())
+}
+
+model ToolCall {
+  id        String   @id @default(cuid())
+  runId     String
+  run       AgentRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  name      String
+  args      Json?
+  result    Json?
+  error     String?
+  status    ToolCallStatus @default(PENDING)
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+  durationMs Int?
+}
+
+enum ToolCallStatus {
+  PENDING
+  RUNNING
+  SUCCESS
+  ERROR
+}
+
+// ==================== 工具 ====================
+
+model Tool {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String
+  parameters  Json
+  enabled     Boolean  @default(true)
+  isBuiltin   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ==================== 知识库 ====================
+
+model KnowledgeBase {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  userId      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // 关联
+  documents Document[]
+}
+
+model Document {
+  id              String   @id @default(cuid())
+  name            String
+  content         String
+  metadata        Json?
+  knowledgeBaseId String
+  knowledgeBase   KnowledgeBase @relation(fields: [knowledgeBaseId], references: [id], onDelete: Cascade)
+  createdAt       DateTime @default(now())
+
+  // 关联
+  chunks DocumentChunk[]
+}
+
+model DocumentChunk {
+  id         String   @id @default(cuid())
+  content    String
+  embedding  Unsupported("vector(1536)")?
+  metadata   Json?
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+}
+
+// ==================== 记忆系统 ====================
+
+model Memory {
+  id         String     @id @default(cuid())
+  kind       MemoryKind
+  content    String
+  importance Float      @default(0.5)
+  userId     String
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  // 关联
+  chunks MemoryChunk[]
+}
+
+enum MemoryKind {
+  LONG
+  EPISODIC
+}
+
+model MemoryChunk {
+  id        String   @id @default(cuid())
+  content   String
+  embedding Unsupported("vector(1536)")?
+  memoryId  String
+  memory    Memory   @relation(fields: [memoryId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+// ==================== 经验案例 ====================
+
+model Experience {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  category  String?
+  tags      String[]
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==================== 提示词 ====================
+
+model PromptTemplate {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  content     String
+  variables   String[]
+  version     Int      @default(1)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // 关联
+  versions PromptVersion[]
+}
+
+model PromptVersion {
+  id         String   @id @default(cuid())
+  version    Int
+  content    String
+  variables  String[]
+  templateId String
+  template   PromptTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([templateId, version])
+}
+
+// ==================== 模型配置 ====================
+
+model ModelConfig {
+  id        String   @id @default(cuid())
+  name      String
+  provider  String
+  model     String
+  apiKey    String?
+  baseUrl   String?
+  isActive  Boolean  @default(false)
+  config    Json?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==================== 文件管理 ====================
+
+model File {
+  id        String   @id @default(cuid())
+  name      String
+  mimeType  String
+  size      Int
+  path      String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+// ==================== 多智能体 ====================
+
+model MaTeam {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  config      Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // 关联
+  runs MaRun[]
+}
+
+model MaRun {
+  id        String   @id @default(cuid())
+  teamId    String
+  team      MaTeam   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  status    RunStatus @default(RUNNING)
+  input     String?
+  output    String?
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+
+  // 关联
+  steps MaStep[]
+}
+
+model MaStep {
+  id        String   @id @default(cuid())
+  runId     String
+  run       MaRun    @relation(fields: [runId], references: [id], onDelete: Cascade)
+  agentName String
+  content   String?
+  data      Json?
+  createdAt DateTime @default(now())
+}
+
+// ==================== A/B 测试 ====================
+
+model ABTest {
+  id        String   @id @default(cuid())
+  name      String
+  variants  Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==================== 性能监控 ====================
+
+model PerformanceMetric {
+  id        String   @id @default(cuid())
+  name      String
+  value     Float
+  tags      Json?
+  createdAt DateTime @default(now())
+}
