@@ -1,5 +1,15 @@
-import { Controller, Get, Post, Body, Param, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  UseGuards,
+  Res,
+  NotFoundException,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import type { Response } from 'express';
 import type { ExportService } from './export.service';
 import type { CreateExportDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
@@ -26,7 +36,27 @@ export class ExportController {
 
   @Get(':id/download')
   @ApiOperation({ summary: '下载导出文件' })
-  async download(@CurrentUser('sub') userId: string, @Param('id') id: string) {
-    return this.exportService.download(userId, id);
+  async download(
+    @CurrentUser('sub') userId: string,
+    @Param('id') id: string,
+    @Res() res: Response
+  ) {
+    const metadata = await this.exportService.download(userId, id);
+
+    const content = this.exportService.getExportContent(id);
+    if (!content) {
+      throw new NotFoundException('导出内容不存在');
+    }
+
+    // 设置响应头
+    res.setHeader('Content-Type', 'application/octet-stream');
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename="${encodeURIComponent(metadata.fileName || 'export')}"`
+    );
+    res.setHeader('Content-Length', metadata.fileSize || 0);
+
+    // 发送内容
+    res.send(content);
   }
 }
