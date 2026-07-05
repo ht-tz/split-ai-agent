@@ -20,19 +20,13 @@ export class UserController {
 
   @Patch('profile')
   @ApiOperation({ summary: '更新用户资料' })
-  async updateProfile(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: UpdateProfileDto,
-  ) {
+  async updateProfile(@CurrentUser('sub') userId: string, @Body() dto: UpdateProfileDto) {
     return this.userService.updateProfile(userId, dto);
   }
 
   @Patch('password')
   @ApiOperation({ summary: '修改密码' })
-  async changePassword(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: ChangePasswordDto,
-  ) {
+  async changePassword(@CurrentUser('sub') userId: string, @Body() dto: ChangePasswordDto) {
     return this.userService.changePassword(userId, dto);
   }
 
@@ -44,19 +38,13 @@ export class UserController {
 
   @Post('api-keys')
   @ApiOperation({ summary: '创建 API Key' })
-  async createApiKey(
-    @CurrentUser('sub') userId: string,
-    @Body('name') name: string,
-  ) {
+  async createApiKey(@CurrentUser('sub') userId: string, @Body('name') name: string) {
     return this.userService.createApiKey(userId, name);
   }
 
   @Delete('api-keys/:id')
   @ApiOperation({ summary: '删除 API Key' })
-  async deleteApiKey(
-    @CurrentUser('sub') userId: string,
-    @Param('id') keyId: string,
-  ) {
+  async deleteApiKey(@CurrentUser('sub') userId: string, @Param('id') keyId: string) {
     return this.userService.deleteApiKey(userId, keyId);
   }
 }

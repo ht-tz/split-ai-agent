@@ -14,10 +14,7 @@ export class ModelConfigController {
 
   @Post()
   @ApiOperation({ summary: '创建模型配置' })
-  async create(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: CreateModelConfigDto,
-  ) {
+  async create(@CurrentUser('sub') userId: string, @Body() dto: CreateModelConfigDto) {
     return this.modelConfigService.create(userId, dto);
   }
 
@@ -35,10 +32,7 @@ export class ModelConfigController {
 
   @Get(':id')
   @ApiOperation({ summary: '获取模型配置详情' })
-  async findOne(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async findOne(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.modelConfigService.findOne(userId, id);
   }
 
@@ -47,17 +41,14 @@ export class ModelConfigController {
   async update(
     @CurrentUser('sub') userId: string,
     @Param('id') id: string,
-    @Body() dto: UpdateModelConfigDto,
+    @Body() dto: UpdateModelConfigDto
   ) {
     return this.modelConfigService.update(userId, id, dto);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: '删除模型配置' })
-  async remove(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async remove(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.modelConfigService.remove(userId, id);
   }
 }

@@ -14,19 +14,13 @@ export class ReasoningController {
 
   @Post('chain')
   @ApiOperation({ summary: '创建推理链' })
-  async createChain(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: CreateReasoningDto,
-  ) {
+  async createChain(@CurrentUser('sub') userId: string, @Body() dto: CreateReasoningDto) {
     return this.reasoningService.createChain(userId, dto);
   }
 
   @Get('chain/:runId')
   @ApiOperation({ summary: '获取推理链详情' })
-  async getChain(
-    @CurrentUser('sub') userId: string,
-    @Param('runId') runId: string,
-  ) {
+  async getChain(@CurrentUser('sub') userId: string, @Param('runId') runId: string) {
     return this.reasoningService.getChain(userId, runId);
   }
 

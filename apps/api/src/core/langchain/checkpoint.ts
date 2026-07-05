@@ -22,7 +22,9 @@ export class CheckpointService {
    * 保存检查点
    */
   async save(data: CheckpointData): Promise<string> {
-    this.logger.debug(`保存检查点: graph=${data.graphId}, thread=${data.threadId}, step=${data.step}`);
+    this.logger.debug(
+      `保存检查点: graph=${data.graphId}, thread=${data.threadId}, step=${data.step}`
+    );
 
     const checkpoint = await this.prisma.checkpoint.create({
       data: {

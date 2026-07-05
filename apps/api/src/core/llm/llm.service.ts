@@ -106,7 +106,7 @@ export class LLMProviderService {
   async complete(
     providerId: string,
     messages: Array<{ role: string; content: string }>,
-    options?: CompleteOptions,
+    options?: CompleteOptions
   ): Promise<string> {
     const provider = this.providers.get(providerId);
     if (!provider) {
@@ -129,7 +129,7 @@ export class LLMProviderService {
   async *stream(
     providerId: string,
     messages: Array<{ role: string; content: string }>,
-    options?: CompleteOptions,
+    options?: CompleteOptions
   ): AsyncGenerator<StreamChunk> {
     const provider = this.providers.get(providerId);
     if (!provider) {

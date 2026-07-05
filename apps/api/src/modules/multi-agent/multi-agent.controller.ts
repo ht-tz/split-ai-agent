@@ -37,10 +37,7 @@ export class MultiAgentController {
 
   @Post('teams/:id/run')
   @ApiOperation({ summary: '运行多智能体团队' })
-  async runTeam(
-    @Param('id') teamId: string,
-    @Body() dto: RunTeamDto,
-  ) {
+  async runTeam(@Param('id') teamId: string, @Body() dto: RunTeamDto) {
     return this.multiAgentService.runTeam(teamId, dto);
   }
 

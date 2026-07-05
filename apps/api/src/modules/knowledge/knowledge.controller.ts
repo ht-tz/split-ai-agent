@@ -14,10 +14,7 @@ export class KnowledgeController {
 
   @Post('bases')
   @ApiOperation({ summary: '创建知识库' })
-  async createBase(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: CreateKnowledgeBaseDto,
-  ) {
+  async createBase(@CurrentUser('sub') userId: string, @Body() dto: CreateKnowledgeBaseDto) {
     return this.knowledgeService.createBase(userId, dto);
   }
 
@@ -29,10 +26,7 @@ export class KnowledgeController {
 
   @Get('bases/:id')
   @ApiOperation({ summary: '获取知识库详情' })
-  async getBase(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async getBase(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.knowledgeService.getBase(userId, id);
   }
 
@@ -41,17 +35,14 @@ export class KnowledgeController {
   async updateBase(
     @CurrentUser('sub') userId: string,
     @Param('id') id: string,
-    @Body() dto: UpdateKnowledgeBaseDto,
+    @Body() dto: UpdateKnowledgeBaseDto
   ) {
     return this.knowledgeService.updateBase(userId, id, dto);
   }
 
   @Delete('bases/:id')
   @ApiOperation({ summary: '删除知识库' })
-  async deleteBase(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async deleteBase(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.knowledgeService.deleteBase(userId, id);
   }
 
@@ -60,17 +51,14 @@ export class KnowledgeController {
   async addDocument(
     @CurrentUser('sub') userId: string,
     @Param('id') baseId: string,
-    @Body() dto: CreateDocumentDto,
+    @Body() dto: CreateDocumentDto
   ) {
     return this.knowledgeService.addDocument(userId, baseId, dto);
   }
 
   @Get('bases/:id/documents')
   @ApiOperation({ summary: '获取文档列表' })
-  async getDocuments(
-    @CurrentUser('sub') userId: string,
-    @Param('id') baseId: string,
-  ) {
+  async getDocuments(@CurrentUser('sub') userId: string, @Param('id') baseId: string) {
     return this.knowledgeService.getDocuments(userId, baseId);
   }
 }

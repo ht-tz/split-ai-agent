@@ -14,10 +14,7 @@ export class AgentController {
 
   @Post()
   @ApiOperation({ summary: '创建 Agent' })
-  async create(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: CreateAgentDto,
-  ) {
+  async create(@CurrentUser('sub') userId: string, @Body() dto: CreateAgentDto) {
     return this.agentService.create(userId, dto);
   }
 
@@ -29,10 +26,7 @@ export class AgentController {
 
   @Get(':id')
   @ApiOperation({ summary: '获取 Agent 详情' })
-  async findOne(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async findOne(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.agentService.findOne(userId, id);
   }
 
@@ -41,17 +35,14 @@ export class AgentController {
   async update(
     @CurrentUser('sub') userId: string,
     @Param('id') id: string,
-    @Body() dto: UpdateAgentDto,
+    @Body() dto: UpdateAgentDto
   ) {
     return this.agentService.update(userId, id, dto);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: '删除 Agent' })
-  async remove(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async remove(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.agentService.remove(userId, id);
   }
 }

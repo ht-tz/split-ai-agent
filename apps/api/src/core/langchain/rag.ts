@@ -28,7 +28,7 @@ export class RAGService {
   async retrieve(
     query: string,
     knowledgeBaseId: string,
-    options?: RAGOptions,
+    options?: RAGOptions
   ): Promise<RAGResult[]> {
     const topK = options?.topK ?? 5;
     const threshold = options?.scoreThreshold ?? 0.5;
@@ -67,7 +67,7 @@ export class RAGService {
   async retrieveAndFormat(
     query: string,
     knowledgeBaseId: string,
-    options?: RAGOptions,
+    options?: RAGOptions
   ): Promise<string> {
     const results = await this.retrieve(query, knowledgeBaseId, options);
 
@@ -83,11 +83,7 @@ export class RAGService {
   /**
    * 添加文档到知识库
    */
-  async addDocument(
-    knowledgeBaseId: string,
-    content: string,
-    metadata?: Record<string, unknown>,
-  ) {
+  async addDocument(knowledgeBaseId: string, content: string, metadata?: Record<string, unknown>) {
     const chunks = this.splitIntoChunks(content);
 
     // 先创建文档记录
@@ -110,11 +106,13 @@ export class RAGService {
             document: { connect: { id: document.id } },
             knowledgeBaseId,
           },
-        }),
-      ),
+        })
+      )
     );
 
-    this.logger.log(`添加文档: kb="${knowledgeBaseId}", document="${document.id}", chunks=${created.length}`);
+    this.logger.log(
+      `添加文档: kb="${knowledgeBaseId}", document="${document.id}", chunks=${created.length}`
+    );
     return { documentId: document.id, chunks: created.length };
   }
 

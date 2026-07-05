@@ -1,4 +1,14 @@
-import { Controller, Get, Post, Patch, Delete, Body, Param, Query, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Patch,
+  Delete,
+  Body,
+  Param,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import type { MemoryService } from './memory.service';
 import type { CreateMemoryDto, UpdateMemoryDto } from './dto';
@@ -14,28 +24,19 @@ export class MemoryController {
 
   @Post()
   @ApiOperation({ summary: '创建记忆' })
-  async create(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: CreateMemoryDto,
-  ) {
+  async create(@CurrentUser('sub') userId: string, @Body() dto: CreateMemoryDto) {
     return this.memoryService.create(userId, dto);
   }
 
   @Get()
   @ApiOperation({ summary: '获取记忆列表' })
-  async findAll(
-    @CurrentUser('sub') userId: string,
-    @Query('kind') kind?: string,
-  ) {
+  async findAll(@CurrentUser('sub') userId: string, @Query('kind') kind?: string) {
     return this.memoryService.findAll(userId, kind);
   }
 
   @Get(':id')
   @ApiOperation({ summary: '获取记忆详情' })
-  async findOne(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async findOne(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.memoryService.findOne(userId, id);
   }
 
@@ -44,17 +45,14 @@ export class MemoryController {
   async update(
     @CurrentUser('sub') userId: string,
     @Param('id') id: string,
-    @Body() dto: UpdateMemoryDto,
+    @Body() dto: UpdateMemoryDto
   ) {
     return this.memoryService.update(userId, id, dto);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: '删除记忆' })
-  async remove(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async remove(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.memoryService.remove(userId, id);
   }
 }

@@ -22,7 +22,7 @@ export class PerformanceController {
   async getMetrics(
     @Query('name') name?: string,
     @Query('from') from?: string,
-    @Query('to') to?: string,
+    @Query('to') to?: string
   ) {
     return this.performanceService.getMetrics(name, from, to);
   }

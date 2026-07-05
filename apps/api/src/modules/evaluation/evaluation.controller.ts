@@ -14,10 +14,7 @@ export class EvaluationController {
 
   @Post()
   @ApiOperation({ summary: '创建评估' })
-  async create(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: CreateEvaluationDto,
-  ) {
+  async create(@CurrentUser('sub') userId: string, @Body() dto: CreateEvaluationDto) {
     return this.evaluationService.create(userId, dto);
   }
 
@@ -29,10 +26,7 @@ export class EvaluationController {
 
   @Get(':id')
   @ApiOperation({ summary: '获取评估详情' })
-  async findOne(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async findOne(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.evaluationService.findOne(userId, id);
   }
 }

@@ -93,9 +93,7 @@ export class DocsService {
         version: config?.version || '1.0.0',
         description: config?.description || 'SplitAI Agent API 文档',
       },
-      servers: [
-        { url: config?.serverUrl || 'http://localhost:3000', description: '开发服务器' },
-      ],
+      servers: [{ url: config?.serverUrl || 'http://localhost:3000', description: '开发服务器' }],
       paths,
     };
   }

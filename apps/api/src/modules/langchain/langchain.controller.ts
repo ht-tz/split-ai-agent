@@ -25,10 +25,7 @@ export class LangchainController {
 
   @Post('chains/:id/run')
   @ApiOperation({ summary: '运行链' })
-  async runChain(
-    @Param('id') id: string,
-    @Body('input') input: string,
-  ) {
+  async runChain(@Param('id') id: string, @Body('input') input: string) {
     return this.langchainService.runChain(id, input);
   }
 }

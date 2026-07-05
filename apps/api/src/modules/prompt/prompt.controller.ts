@@ -14,10 +14,7 @@ export class PromptController {
 
   @Post()
   @ApiOperation({ summary: '创建提示词模板' })
-  async create(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: CreatePromptDto,
-  ) {
+  async create(@CurrentUser('sub') userId: string, @Body() dto: CreatePromptDto) {
     return this.promptService.create(userId, dto);
   }
 
@@ -29,10 +26,7 @@ export class PromptController {
 
   @Get(':id')
   @ApiOperation({ summary: '获取提示词模板详情' })
-  async findOne(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async findOne(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.promptService.findOne(userId, id);
   }
 
@@ -41,26 +35,20 @@ export class PromptController {
   async update(
     @CurrentUser('sub') userId: string,
     @Param('id') id: string,
-    @Body() dto: UpdatePromptDto,
+    @Body() dto: UpdatePromptDto
   ) {
     return this.promptService.update(userId, id, dto);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: '删除提示词模板' })
-  async remove(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async remove(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.promptService.remove(userId, id);
   }
 
   @Get(':id/versions')
   @ApiOperation({ summary: '获取版本历史' })
-  async getVersions(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async getVersions(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.promptService.getVersions(userId, id);
   }
 }

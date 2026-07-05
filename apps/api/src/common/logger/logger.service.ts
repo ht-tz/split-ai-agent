@@ -1,5 +1,5 @@
 import type { LoggerService, LogLevel } from '@nestjs/common';
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 
 export interface LogContext {
   [key: string]: unknown;
@@ -10,8 +10,8 @@ export class AppLoggerService implements LoggerService {
   private context?: string;
   private logLevels: LogLevel[] = ['error', 'warn', 'log'];
 
-  constructor(context?: string) {
-    this.context = context;
+  constructor(@Optional() context?: string) {
+    this.context = context || 'Application';
     const envLevel = process.env.LOG_LEVEL || 'info';
     this.logLevels = this.getLogLevels(envLevel);
   }
@@ -65,7 +65,7 @@ export class AppLoggerService implements LoggerService {
           level,
           context: ctx,
           message,
-        }),
+        })
       );
     } else {
       // 开发环境输出可读格式

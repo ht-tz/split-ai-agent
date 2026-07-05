@@ -45,7 +45,11 @@ export class GenerateImageTool implements ToolDefinition {
   constructor(private prisma: PrismaService) {}
 
   async execute(params: Record<string, unknown>): Promise<unknown> {
-    const { prompt, size = '1024x1024', style } = params as {
+    const {
+      prompt,
+      size = '1024x1024',
+      style,
+    } = params as {
       prompt: string;
       size?: string;
       style?: string;

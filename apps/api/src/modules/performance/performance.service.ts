@@ -47,16 +47,19 @@ export class PerformanceService {
     });
 
     // 按名称分组统计
-    const grouped = metrics.reduce((acc, m) => {
-      if (!acc[m.name]) {
-        acc[m.name] = { count: 0, sum: 0, min: Infinity, max: -Infinity };
-      }
-      acc[m.name].count++;
-      acc[m.name].sum += m.value;
-      acc[m.name].min = Math.min(acc[m.name].min, m.value);
-      acc[m.name].max = Math.max(acc[m.name].max, m.value);
-      return acc;
-    }, {} as Record<string, { count: number; sum: number; min: number; max: number }>);
+    const grouped = metrics.reduce(
+      (acc, m) => {
+        if (!acc[m.name]) {
+          acc[m.name] = { count: 0, sum: 0, min: Infinity, max: -Infinity };
+        }
+        acc[m.name].count++;
+        acc[m.name].sum += m.value;
+        acc[m.name].min = Math.min(acc[m.name].min, m.value);
+        acc[m.name].max = Math.max(acc[m.name].max, m.value);
+        return acc;
+      },
+      {} as Record<string, { count: number; sum: number; min: number; max: number }>
+    );
 
     return Object.entries(grouped).map(([name, stats]) => ({
       name,

@@ -64,7 +64,10 @@ export class ToolsAdapter {
   /**
    * 获取工具列表（用于 LLM function calling）
    */
-  getToolsForLLM(): Array<{ type: string; function: { name: string; description: string; parameters: Record<string, unknown> } }> {
+  getToolsForLLM(): Array<{
+    type: string;
+    function: { name: string; description: string; parameters: Record<string, unknown> };
+  }> {
     return this.getAllTools().map((tool) => ({
       type: 'function',
       function: {

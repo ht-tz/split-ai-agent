@@ -54,7 +54,11 @@ export class WebSearchTool implements ToolDefinition {
   constructor(private prisma: PrismaService) {}
 
   async execute(params: Record<string, unknown>): Promise<unknown> {
-    const { query, maxResults = 10, language = 'zh-CN' } = params as {
+    const {
+      query,
+      maxResults = 10,
+      language = 'zh-CN',
+    } = params as {
       query: string;
       maxResults?: number;
       language?: string;

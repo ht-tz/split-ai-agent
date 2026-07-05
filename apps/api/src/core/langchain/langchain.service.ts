@@ -25,7 +25,7 @@ export class LangChainService {
   async executeGraph(
     graphId: string,
     input: Record<string, unknown>,
-    config?: { recursionLimit?: number; runId?: string },
+    config?: { recursionLimit?: number; runId?: string }
   ): Promise<GraphExecutionResult> {
     const startTime = Date.now();
     const steps: GraphExecutionResult['steps'] = [];
@@ -73,7 +73,7 @@ export class LangChainService {
   async *streamGraph(
     graphId: string,
     input: Record<string, unknown>,
-    _config?: { recursionLimit?: number },
+    _config?: { recursionLimit?: number }
   ): AsyncGenerator<StreamEvent> {
     this.logger.log(`流式执行图 ${graphId}`);
 

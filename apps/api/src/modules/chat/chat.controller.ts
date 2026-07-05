@@ -14,10 +14,7 @@ export class ChatController {
 
   @Post('sessions')
   @ApiOperation({ summary: '创建会话' })
-  async createSession(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: CreateSessionDto,
-  ) {
+  async createSession(@CurrentUser('sub') userId: string, @Body() dto: CreateSessionDto) {
     return this.chatService.createSession(userId, dto);
   }
 
@@ -29,28 +26,19 @@ export class ChatController {
 
   @Get('sessions/:id')
   @ApiOperation({ summary: '获取会话详情' })
-  async getSession(
-    @CurrentUser('sub') userId: string,
-    @Param('id') sessionId: string,
-  ) {
+  async getSession(@CurrentUser('sub') userId: string, @Param('id') sessionId: string) {
     return this.chatService.getSession(userId, sessionId);
   }
 
   @Delete('sessions/:id')
   @ApiOperation({ summary: '删除会话' })
-  async deleteSession(
-    @CurrentUser('sub') userId: string,
-    @Param('id') sessionId: string,
-  ) {
+  async deleteSession(@CurrentUser('sub') userId: string, @Param('id') sessionId: string) {
     return this.chatService.deleteSession(userId, sessionId);
   }
 
   @Get('sessions/:id/messages')
   @ApiOperation({ summary: '获取消息列表' })
-  async getMessages(
-    @CurrentUser('sub') userId: string,
-    @Param('id') sessionId: string,
-  ) {
+  async getMessages(@CurrentUser('sub') userId: string, @Param('id') sessionId: string) {
     return this.chatService.getMessages(userId, sessionId);
   }
 
@@ -59,7 +47,7 @@ export class ChatController {
   async sendMessage(
     @CurrentUser('sub') userId: string,
     @Param('id') sessionId: string,
-    @Body() dto: SendMessageDto,
+    @Body() dto: SendMessageDto
   ) {
     return this.chatService.sendMessage(userId, sessionId, dto);
   }

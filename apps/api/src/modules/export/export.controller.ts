@@ -14,10 +14,7 @@ export class ExportController {
 
   @Post()
   @ApiOperation({ summary: '创建导出任务' })
-  async createExport(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: CreateExportDto,
-  ) {
+  async createExport(@CurrentUser('sub') userId: string, @Body() dto: CreateExportDto) {
     return this.exportService.createExport(userId, dto);
   }
 
@@ -29,10 +26,7 @@ export class ExportController {
 
   @Get(':id/download')
   @ApiOperation({ summary: '下载导出文件' })
-  async download(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async download(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.exportService.download(userId, id);
   }
 }

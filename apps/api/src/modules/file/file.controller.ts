@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Delete, Param, UseGuards, UseInterceptors, UploadedFile } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Delete,
+  Param,
+  UseGuards,
+  UseInterceptors,
+  UploadedFile,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiConsumes, ApiBody } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
 import type { FileService } from './file.service';
@@ -15,12 +24,11 @@ export class FileController {
   @Post('upload')
   @ApiOperation({ summary: '上传文件' })
   @ApiConsumes('multipart/form-data')
-  @ApiBody({ schema: { type: 'object', properties: { file: { type: 'string', format: 'binary' } } } })
+  @ApiBody({
+    schema: { type: 'object', properties: { file: { type: 'string', format: 'binary' } } },
+  })
   @UseInterceptors(FileInterceptor('file'))
-  async upload(
-    @CurrentUser('sub') userId: string,
-    @UploadedFile() file: any,
-  ) {
+  async upload(@CurrentUser('sub') userId: string, @UploadedFile() file: any) {
     return this.fileService.upload(userId, file);
   }
 
@@ -32,19 +40,13 @@ export class FileController {
 
   @Get(':id')
   @ApiOperation({ summary: '获取文件详情' })
-  async findOne(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async findOne(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.fileService.findOne(userId, id);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: '删除文件' })
-  async remove(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  async remove(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.fileService.remove(userId, id);
   }
 }
