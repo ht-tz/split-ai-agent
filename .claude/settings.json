@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "postToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /Users/tizen/Desktop/AiLearning/splitAiAgent && npx tsc --noEmit --pretty false 2>&1 | head -20 || true"
+          }
+        ]
+      }
+    ],
+    "stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '🔍 执行停止前检查...' && cd /Users/tizen/Desktop/AiLearning/splitAiAgent && echo '✅ TypeScript 检查:' && npx tsc --noEmit --pretty false 2>&1 | tail -5 && echo '' && echo '📋 项目状态:' && git status --short | head -10"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(pnpm *)",
+      "Bash(npx *)",
+      "Bash(cd *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(find *)",
+      "Bash(grep *)",
+      "Bash(gh *)",
+      "Bash(docker *)",
+      "Bash(docker-compose *)"
+    ],
+    "deny": []
+  }
+}
