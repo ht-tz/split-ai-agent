@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "description": "查询最新技术文档 (NestJS, Prisma, React, Vite 等)"
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://postgres:postgres@localhost:5432/aiagent"
+      ],
+      "description": "PostgreSQL 数据库操作 (查询、Schema 管理)"
+    }
+  }
+}
