@@ -1,6 +1,7 @@
 import { Controller, Get, Post, Patch, Delete, Body, Param, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import type { AbTestService } from './ab-test.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { AbTestService } from './ab-test.service';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { CreateAbTestDto, UpdateAbTestDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';

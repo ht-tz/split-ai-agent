@@ -1,9 +1,12 @@
 import { Controller, Post, Get, Body, Param, Query, Res, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import type { Response } from 'express';
-import type { AuthService } from './auth.service';
-import type { OAuthService } from './oauth.service';
-import type { EmailService } from './email.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { AuthService } from './auth.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { OAuthService } from './oauth.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { EmailService } from './email.service';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { RegisterDto, LoginDto, RefreshDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';

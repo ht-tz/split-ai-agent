@@ -1,6 +1,7 @@
 import { Injectable, Logger, BadRequestException, NotFoundException } from '@nestjs/common';
 import * as crypto from 'crypto';
-import type { PrismaService } from '../../core/prisma/prisma.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { PrismaService } from '../../core/prisma/prisma.service';
 
 // ==================== 类型定义 ====================
 

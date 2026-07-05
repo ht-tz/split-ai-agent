@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import type { PrismaService } from '../../core/prisma/prisma.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { PrismaService } from '../../core/prisma/prisma.service';
 import type { RecordMetricDto } from './dto';
 
 @Injectable()

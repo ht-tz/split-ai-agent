@@ -1,7 +1,8 @@
 import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { JwtService } from '@nestjs/jwt';
-import type { PrismaService } from '../../core/prisma/prisma.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { PrismaService } from '../../core/prisma/prisma.service';
 import type { RegisterDto, LoginDto } from './dto';
 import { jwtConfig } from '@ai/config';
 import * as bcrypt from 'bcryptjs';

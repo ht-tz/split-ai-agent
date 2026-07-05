@@ -3,8 +3,10 @@ import { Controller, Get, Post, Delete, Body, Param, UseGuards, Sse } from '@nes
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import type { Subscriber } from 'rxjs';
 import { Observable } from 'rxjs';
-import type { LangchainService } from './langchain.service';
-import type { GraphService } from './graph.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { LangchainService } from './langchain.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { GraphService } from './graph.service';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { CreateChainDto, RunChainDto, CreateGraphDto, ExecuteGraphDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';

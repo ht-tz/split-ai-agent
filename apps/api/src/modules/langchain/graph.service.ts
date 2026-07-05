@@ -1,5 +1,6 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
-import type { LLMProviderService } from '../../core/llm/llm.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { LLMProviderService } from '../../core/llm/llm.service';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { GraphBuilder, GraphNode, CompiledGraph } from '../../core/langchain/graph';
 

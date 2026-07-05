@@ -15,7 +15,8 @@ import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import type { Subscriber } from 'rxjs';
 import { Observable } from 'rxjs';
 import type { Response } from 'express';
-import type { ChatService } from './chat.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { ChatService } from './chat.service';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { CreateSessionDto, SendMessageDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';

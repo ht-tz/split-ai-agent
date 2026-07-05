@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
-import type { PrismaService } from '../../core/prisma/prisma.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { PrismaService } from '../../core/prisma/prisma.service';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { RAGService } from '../../core/langchain/rag';
 import type { CreateKnowledgeBaseDto, UpdateKnowledgeBaseDto, CreateDocumentDto } from './dto';

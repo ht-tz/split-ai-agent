@@ -1,11 +1,15 @@
 import type { OnModuleInit } from '@nestjs/common';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
-import type { PrismaService } from '../../core/prisma/prisma.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { PrismaService } from '../../core/prisma/prisma.service';
 import type { CreateToolDto, UpdateToolDto } from './dto';
 import type { ToolDefinition } from './builtin/generate-image.tool';
-import type { GenerateImageTool } from './builtin/generate-image.tool';
-import type { WebSearchTool } from './builtin/web-search.tool';
-import type { CodeRunnerTool } from './builtin/code-runner.tool';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { GenerateImageTool } from './builtin/generate-image.tool';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { WebSearchTool } from './builtin/web-search.tool';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { CodeRunnerTool } from './builtin/code-runner.tool';
 
 @Injectable()
 export class ToolService implements OnModuleInit {

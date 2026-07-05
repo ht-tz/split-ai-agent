@@ -1,6 +1,7 @@
 import { Controller, Get, Post, Body, Query, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import type { PerformanceService } from './performance.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { PerformanceService } from './performance.service';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { RecordMetricDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';

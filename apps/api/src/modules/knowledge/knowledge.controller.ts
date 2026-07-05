@@ -10,7 +10,8 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiQuery } from '@nestjs/swagger';
-import type { KnowledgeService } from './knowledge.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { KnowledgeService } from './knowledge.service';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { CreateKnowledgeBaseDto, UpdateKnowledgeBaseDto, CreateDocumentDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';

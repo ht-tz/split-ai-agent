@@ -1,6 +1,8 @@
 import { Injectable, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
-import type { LLMProviderService } from '../../core/llm/llm.service';
-import type { PrismaService } from '../../core/prisma/prisma.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { LLMProviderService } from '../../core/llm/llm.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { PrismaService } from '../../core/prisma/prisma.service';
 import type { CreateEvaluationDto, CompareModelsDto } from './dto';
 
 // ==================== 类型定义 ====================

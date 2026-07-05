@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
-import type { PrismaService } from '../prisma/prisma.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { PrismaService } from '../prisma/prisma.service';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { OpenAICompatibleEmbeddingProvider } from '../llm/providers/embedding/openai-compatible.provider';
 

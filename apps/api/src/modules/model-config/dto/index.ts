@@ -1,73 +1,61 @@
-import { IsString, IsOptional, IsBoolean, IsObject } from 'class-validator';
+import { IsString, IsOptional, IsNumber, Min, Max } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateModelConfigDto {
-  @ApiProperty({ description: '配置名称' })
+  @ApiProperty({ description: '模型 ID', example: 'gpt-4o' })
   @IsString()
-  name: string;
+  modelId: string;
 
-  @ApiProperty({ description: '提供商', example: 'openai' })
+  @ApiProperty({ description: '显示名称', example: 'GPT-4o' })
   @IsString()
-  provider: string;
+  label: string;
 
-  @ApiProperty({ description: '模型名称', example: 'gpt-4' })
+  @ApiProperty({ description: '厂商名称', example: 'OpenAI' })
   @IsString()
-  model: string;
+  vendor: string;
+
+  @ApiProperty({ description: 'API 基础 URL', example: 'https://api.openai.com/v1' })
+  @IsString()
+  baseUrl: string;
 
   @ApiProperty({ description: 'API Key', required: false })
   @IsOptional()
   @IsString()
   apiKey?: string;
 
-  @ApiProperty({ description: 'Base URL', required: false })
+  @ApiProperty({ description: '温度参数 (0-2)', required: false, example: 0.7 })
   @IsOptional()
-  @IsString()
-  baseUrl?: string;
-
-  @ApiProperty({ description: '是否激活', required: false })
-  @IsOptional()
-  @IsBoolean()
-  isActive?: boolean;
-
-  @ApiProperty({ description: '额外配置', required: false })
-  @IsOptional()
-  @IsObject()
-  config?: any;
+  @IsNumber()
+  @Min(0)
+  @Max(2)
+  temperature?: number;
 }
 
 export class UpdateModelConfigDto {
-  @ApiProperty({ description: '配置名称', required: false })
+  @ApiProperty({ description: '显示名称', required: false })
   @IsOptional()
   @IsString()
-  name?: string;
+  label?: string;
 
-  @ApiProperty({ description: '提供商', required: false })
+  @ApiProperty({ description: '厂商名称', required: false })
   @IsOptional()
   @IsString()
-  provider?: string;
+  vendor?: string;
 
-  @ApiProperty({ description: '模型名称', required: false })
+  @ApiProperty({ description: 'API 基础 URL', required: false })
   @IsOptional()
   @IsString()
-  model?: string;
+  baseUrl?: string;
 
   @ApiProperty({ description: 'API Key', required: false })
   @IsOptional()
   @IsString()
   apiKey?: string;
 
-  @ApiProperty({ description: 'Base URL', required: false })
+  @ApiProperty({ description: '温度参数 (0-2)', required: false })
   @IsOptional()
-  @IsString()
-  baseUrl?: string;
-
-  @ApiProperty({ description: '是否激活', required: false })
-  @IsOptional()
-  @IsBoolean()
-  isActive?: boolean;
-
-  @ApiProperty({ description: '额外配置', required: false })
-  @IsOptional()
-  @IsObject()
-  config?: any;
+  @IsNumber()
+  @Min(0)
+  @Max(2)
+  temperature?: number;
 }

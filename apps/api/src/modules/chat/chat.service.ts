@@ -1,6 +1,8 @@
 import { Injectable, Logger, NotFoundException, ForbiddenException } from '@nestjs/common';
-import type { PrismaService } from '../../core/prisma/prisma.service';
-import type { LLMProviderService } from '../../core/llm/llm.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { PrismaService } from '../../core/prisma/prisma.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { LLMProviderService } from '../../core/llm/llm.service';
 import type { CreateSessionDto, SendMessageDto } from './dto';
 
 /**

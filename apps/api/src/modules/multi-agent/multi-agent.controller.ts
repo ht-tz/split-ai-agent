@@ -1,6 +1,7 @@
 import { Controller, Get, Post, Delete, Body, Param, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import type { MultiAgentService } from './multi-agent.service';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import { MultiAgentService } from './multi-agent.service';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { CreateTeamDto, RunTeamDto } from './dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
